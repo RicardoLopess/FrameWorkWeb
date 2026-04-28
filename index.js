@@ -3,7 +3,9 @@ const express = require('express');
 
 // Cria a aplicação servidor
 const app = express();
-
+app.get('/', (req, res) => {
+    res.send('API rodando 🚀');
+  });
 // Middleware global
 // Ele será executado em todas as requisições recebidas pelo servidor
 app.use((req, res, next) => {
