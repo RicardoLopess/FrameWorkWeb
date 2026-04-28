@@ -6,12 +6,11 @@ const app = express();
 app.get('/', (req, res) => {
     res.send('API rodando 🚀');
   });
-// Middleware global
+// Middleware 
 // Ele será executado em todas as requisições recebidas pelo servidor
+// Middleware 
 app.use((req, res, next) => {
-
     // Permite que qualquer origem acesse a API
-    // Isso libera o CORS para todos os domínios
     res.setHeader("Access-Control-Allow-Origin", "*");
 
     // Define quais métodos HTTP podem ser usados nas requisições
@@ -23,9 +22,12 @@ app.use((req, res, next) => {
         "Origin, X-Requested-With, Content-Type, Accept"
     );
 
-    // Manda a execução continuar para o próximo middleware ou rota
+    // Evita cache das respostas
+    res.setHeader("Cache-Control", "no-store");
+
     next();
 });
+
 
 // Middleware do Express que converte automaticamente o corpo da requisição em JSON
 // Exemplo: se o cliente enviar {"nome":"Thiago"}, isso ficará disponível em req.body
@@ -63,7 +65,8 @@ var userArgs = process.argv.slice(2);
 
 // Pega o primeiro argumento informado na linha de comando
 // Aqui espera-se que seja a URL de conexão com o MongoDB
-var mongoURL = "mongodb+srv://fernando:123@lolo.3my711r.mongodb.net/lolo?appName=lolo";
+// var mongoURL = "mongodb+srv://fernando:123@lolo.3my711r.mongodb.net/lolo?appName=lolo";
+var mongoURL = process.env.MONGO_URL;
 
 // Importa o Mongoose, biblioteca usada para conectar e modelar dados no MongoDB
 var mongoose = require('mongoose');
